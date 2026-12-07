@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#08080c">
+<title>Для тебя ❤️</title>
+<style>
+*{box-sizing:border-box}html,body{margin:0;width:100%;height:100%;overflow:hidden;background:#08080c;color:white;font-family:Georgia,'Times New Roman',serif}.stage{position:relative;width:100%;height:100%;background:#08080c}.photo{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transform:scale(1.04);transition:opacity 1.4s ease,transform 7s ease;filter:brightness(.7)}.photo.active{opacity:1;transform:scale(1)}.shade{position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.08),rgba(0,0,0,.08) 35%,rgba(0,0,0,.72))}.caption-wrap{position:absolute;z-index:2;left:8%;right:8%;bottom:14%;display:flex;justify-content:center;text-align:center}.caption{max-width:900px;font-size:clamp(1.55rem,4.4vw,3.2rem);line-height:1.28;text-shadow:0 2px 18px #000;opacity:0;transform:translateY(15px);transition:opacity 1s,transform 1s}.caption.show{opacity:1;transform:translateY(0)}.progress{position:absolute;z-index:3;top:24px;left:8%;right:8%;height:2px;background:#ffffff55}.progress span{display:block;height:100%;width:0;background:white}.hint{position:absolute;z-index:3;bottom:24px;left:0;right:0;text-align:center;font:11px Arial,sans-serif;letter-spacing:.18em;text-transform:uppercase;color:#ffffffa8}
+</style></head>
+<body><main class="stage" aria-label="Слайд-шоу для любимой">
+<img class="photo active" src="photos/photo1.jpg" alt="Наше фото"><img class="photo" src="photos/photo2.jpg" alt="Наше фото"><img class="photo" src="photos/photo3.jpg" alt="Наше фото"><img class="photo" src="photos/photo4.jpg" alt="Наше фото"><img class="photo" src="photos/photo5.jpg" alt="Наше фото">
+<div class="shade"></div><div class="progress"><span id="bar"></span></div><div class="caption-wrap"><div class="caption show" id="caption">Извини меня, пожалуйста, любимка…</div></div><div class="hint" id="hint">только для тебя · ❤️</div></main>
+<script>
+const slides=[
+'Извини меня, пожалуйста, любимка…',
+'Я понимаю, что в чём-то был неправ, и мне действительно стыдно за то, что произошло.',
+'Я очень тебя люблю. И для меня нет ничего дороже тебя.',
+'Я буду стараться сделать всё, чтобы вернуть то тепло и то чувство, которое, возможно, ты потеряла.',
+'Прости меня, любимая. Я очень тебя люблю. И я не хочу терять то, что у нас есть. ❤️'
+];
+const photos=[...document.querySelectorAll('.photo')],caption=document.getElementById('caption'),bar=document.getElementById('bar'),hint=document.getElementById('hint');let index=0,started=Date.now();const duration=6500;
+function show(i){index=i;photos.forEach((p,n)=>p.classList.toggle('active',n===i));caption.classList.remove('show');setTimeout(()=>{caption.textContent=slides[i];caption.classList.add('show')},250);hint.textContent=i===4?'я тебя люблю · ❤️':'только для тебя · ❤️';started=Date.now()}
+function tick(){let elapsed=Date.now()-started;bar.style.width=Math.min(100,elapsed/duration*100)+'%';if(elapsed>=duration)show(index===slides.length-1?0:index+1);requestAnimationFrame(tick)}requestAnimationFrame(tick);
+</script></body></html>
